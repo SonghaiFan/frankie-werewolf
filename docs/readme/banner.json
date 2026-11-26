@@ -27,5 +27,6 @@
       "note": "Current lobby from the verified Werewolf client on an isolated local port; generated sample player name only.",
       "captured_on": "2026-11-05"
     }
-  ]
+  ],
+  "icon": "assets/icon.svg"
 }

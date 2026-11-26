@@ -28,6 +28,7 @@ export default function LandingHeader({ t, name, setName }) {
 
   return (
     <div className="text-center w-full">
+      <img src="/frankie-werewolf-symbol.svg" alt="" aria-hidden="true" className="w-14 h-14 mx-auto mb-4" />
       <h1
         className="text-4xl font-black tracking-tighter mb-8 opacity-90 flex w-full max-w-[320px] mx-auto justify-between items-center"
         style={{ fontFamily: "var(--font-heading)" }}
