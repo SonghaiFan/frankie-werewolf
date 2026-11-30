@@ -2,44 +2,53 @@
 
 <p align="center"><b>连上同一个 Wi-Fi，打开房间，让游戏从白天走向黑夜。</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">项目指南</a> · <a href="https://github.com/SonghaiFan/frankie-werewolf/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="本地狼人杀应用界面"></p>
 
-## 可以做什么
-
-- 在电脑上主持房间，通过手机浏览器加入。
-- 选择玩家配置，跟随白天与黑夜的游戏流程。
-- 使用内置中文法官播报引导整局游戏。
-
 ## 本地运行
 
-安装服务端与客户端依赖，然后启动两者：
+前置要求：Node.js 18+ 与 npm。无需配置环境变量或外部 API 密钥；根目录 `postinstall` 会自动安装 `client/` 依赖。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-werewolf.git
+cd frankie-werewolf
 npm ci
 npm start
 ```
 
-使用 Vite 输出的前端地址。其他玩家通过同一网络中的主机电脑连接。
+启动后打开终端输出的 Vite 前端地址，同局域网下的手机浏览器通过主机电脑的局域网 IP 加入房间。
 
-## 开始之前
+## 技术栈与目录结构
 
-这是局域网游戏。手机需要能够访问主机电脑，React 客户端也需要连接 Socket.IO 服务端。房间与配置细节见项目指南。
+服务端使用 **Express 4** 与 **Socket.IO 4** 维护内存房间状态；客户端使用 **React 19**、**Vite 7**、**Tailwind CSS 4**、**i18next** 与 **qrcode.react**。
 
-## 开发说明
+- `server/` — Express 与 Socket.IO 服务端入口（`server.js`）
+- `server/game/` — 角色定义、游戏流程状态机与昼夜阶段管理器（`WerewolfGame.js`、`GameFlow.js`、`managers/`）
+- `client/src/` — React 前端页面、房主配置面板、玩家操作视图与多语言文案
+- `docs/` — [项目指南](docs/guide.md)与视觉素材维护文档
 
-```sh
-npm run build --prefix client
-```
+## 开发与测试
 
-在本地服务器上检查建房、手机加入以及昼夜流程。
+| 命令 | 说明 |
+| --- | --- |
+| `npm start` / `npm run dev` | 并行启动后端（`nodemon`）与 Vite 前端开发服务器 |
+| `npm run server` | 仅启动 Express / Socket.IO 后端服务 |
+| `npm run client` | 仅启动 `client/` 下的 Vite 开发服务器 |
+| `npm run lint --prefix client` | 运行客户端 ESLint 检查 |
+| `npm run build --prefix client` | 构建客户端生产产物至 `client/dist` |
 
-[项目指南](docs/guide.md) · [Banner 维护](docs/readme/README.md)
+改动核心流程后，请在本地联调建房、手机扫码加入与完整昼夜结算流程，详见 [项目指南](docs/guide.md)。
 
-## 许可
+## 参与贡献
 
-原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
+1. Fork 本仓库并从 `main` 创建功能或修复分支。
+2. 完成修改后运行 `npm run lint --prefix client` 与 `npm run build --prefix client`，并在本地验证对局流程。
+3. 提交 Pull Request，说明改动内容与验证步骤。
+
+## 许可证
+
+原创代码采用 [MIT License](LICENSE)。部分第三方素材保留各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 

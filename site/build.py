@@ -39,7 +39,7 @@ def build(repo,out):
 <section class="section" id="use"><h2>{H(c['workflow_title'])}</h2><ol class="steps">{''.join('<li><h3>'+H(a)+'</h3><p>'+H(b)+'</p></li>' for a,b in c['steps'])}</ol></section>
 <section class="section" id="screens"><h2>{H(c['gallery_title'])}</h2><div class="gallery">{galleries}</div></section>
 <section class="section"><h2>{H(c['storage_title'])}</h2><div class="storage">{articles(c['storage'])}</div></section>
-<section class="section runtime" id="start"><div><h2>{H(c['run_title'])}</h2><p>{H(c['run'])}</p><p>{H(c['production'])}</p></div><div><pre><code>npm ci\nnpm start</code></pre><p><a href="https://github.com/{cfg['repository']}/blob/main/site/GUIDE.md">{H(c['guide'])} ↗</a></p><a href="https://github.com/{cfg['repository']}">{H(c['source'])} ↗</a></div></section></main><footer class="shell"><img src="{pre}media/signature.svg" width="90" height="38" alt="Frankie"><span>{H(c['footer'])}</span></footer><script id="demo-data" type="application/json">{data}</script><script src="{pre}demo.js" defer></script></body></html>'''
+<section class="section runtime" id="start"><div><h2>{H(c['run_title'])}</h2><p>{H(c['run'])}</p><p>{H(c['production'])}</p></div></section></main><footer class="shell"><img src="{pre}media/signature.svg" width="90" height="38" alt="Frankie"><span>{H(c['footer'])}</span><a href="https://github.com/{cfg['repository']}" style="margin-left:auto">{H(c['source'])} ↗</a></footer><script id="demo-data" type="application/json">{data}</script><script src="{pre}demo.js" defer></script></body></html>'''
   (dest/'index.html').write_text(page)
  print(out)
 

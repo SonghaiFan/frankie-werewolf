@@ -6,8 +6,7 @@
     "nav": [
       "The game",
       "First session",
-      "Screens",
-      "Host locally"
+      "Screens"
     ],
     "concept_title": "One server keeps the table together.",
     "concept": "Run the game on a computer. Each person joins its room in a browser, checks their own identity, and follows the current phase. This is an in-person social game with shared state, not an online matchmaking service.",
@@ -119,9 +118,8 @@
       ]
     ],
     "run_title": "Host it on your own network",
-    "run": "Development runs the Node/Socket.IO server and the Vite client together. The backend starts at port 3000 and tries the next free port; a local .port file tells Vite where to proxy. Vite normally uses 5173. Use the actual addresses printed, allow local firewall access, and avoid isolated guest Wi-Fi.",
-    "production": "For a built client, run npm run build --prefix client, then npm run server. Express serves client/dist and Socket.IO from its selected port. GitHub Pages only serves this introduction; it cannot run the room server. No Vercel app or AI key is required.",
-    "guide": "UI, role and voice maintenance guide",
+    "run": "One computer on your local Wi-Fi acts as the table host, and everyone else joins from their phone browser using the host address or QR code. Allow local network access on the host computer and avoid isolated guest Wi-Fi.",
+    "production": "This page is a static introduction and does not host live rooms. No online account, cloud server, or AI key is required—visit the GitHub repository when you are ready to set up a table on your own computer.",
     "source": "Source code",
     "footer": "A Frankie project by Songhai Fan",
     "skip": "Skip to content",
@@ -135,8 +133,7 @@
     "nav": [
       "了解游戏",
       "第一次组局",
-      "真实界面",
-      "本地运行"
+      "真实界面"
     ],
     "concept_title": "一台服务器，维持同一局游戏。",
     "concept": "在电脑上启动游戏，每个人用浏览器加入房间，查看自己的身份，再跟随当前阶段操作。这是辅助面杀的共享状态工具，并不是线上匹配平台。",
@@ -248,9 +245,8 @@
       ]
     ],
     "run_title": "在自己的网络里运行",
-    "run": "开发模式同时运行 Node／Socket.IO 服务器与 Vite 客户端。后端从 3000 端口开始尝试空闲端口，通过本地 .port 文件告诉 Vite 代理位置；Vite 通常使用 5173。请以终端实际地址为准，允许本地防火墙访问，并避免相互隔离的访客 Wi-Fi。",
-    "production": "如使用构建后的客户端，先运行 npm run build --prefix client，再运行 npm run server。Express 会在选定端口提供 client/dist 与 Socket.IO。GitHub Pages 只运行这个介绍页，不能托管房间服务器；不需要 Vercel 应用或 AI key。",
-    "guide": "界面、角色与语音素材维护指南",
+    "run": "由同一 Wi-Fi 下的一台电脑担任主机开桌，其他玩家用手机浏览器打开主机局域网地址或扫码加入。请允许主机的本地网络访问，并避免使用相互隔离的访客 Wi-Fi。",
+    "production": "当前页面仅为静态介绍，不托管在线房间。游戏无需账号、云服务器或 AI 密钥；准备在自己电脑上开桌时，可前往 GitHub 仓库查看启动说明。",
     "source": "源代码",
     "footer": "Songhai Fan 的 Frankie 项目",
     "skip": "跳至内容",
