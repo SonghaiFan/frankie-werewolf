@@ -1,45 +1,45 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>Werewolf Local</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>本地狼人杀</h1>
 
-<p align="center"><b>Gather on the same Wi-Fi, open a room, and let the game move from day to night.</b></p>
+<p align="center"><b>连上同一个 Wi-Fi，打开房间，让游戏从白天走向黑夜。</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/">Introduction</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">使用指南</a></p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Werewolf Local — actual application interface"></p>
+<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="本地狼人杀应用界面"></p>
 
-## What it does
+## 可以做什么
 
-- Host a room on a computer and join from mobile browsers.
-- Choose player presets and follow the day/night flow.
-- Use the built-in Chinese judge announcements to guide the round.
+- 在电脑上主持房间，通过手机浏览器加入。
+- 选择玩家配置，跟随白天与黑夜的游戏流程。
+- 使用内置中文法官播报引导整局游戏。
 
-## Run locally
+## 本地运行
 
-Install the server and client dependencies, then start both:
+安装服务端与客户端依赖，然后启动两者：
 
 ```sh
 npm ci
 npm start
 ```
 
-Use the frontend URL printed by Vite. Other players connect through the host computer on the same network.
+使用 Vite 输出的前端地址。其他玩家通过同一网络中的主机电脑连接。
 
-## Before you start
+## 开始之前
 
-This is a local-network game. Phones need to reach the host computer, and the React client needs its Socket.IO server. Room and setup details are in the project guide.
+这是局域网游戏。手机需要能够访问主机电脑，React 客户端也需要连接 Socket.IO 服务端。房间与配置细节见项目指南。
 
-## For developers
+## 开发说明
 
 ```sh
 npm run build --prefix client
 ```
 
-Check room creation, phone joining and the day/night flow against the local server.
+在本地服务器上检查建房、手机加入以及昼夜流程。
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+[项目指南](docs/guide.md) · [Banner 维护](docs/readme/README.md)
 
-## License
+## 许可
 
-Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ---
 
