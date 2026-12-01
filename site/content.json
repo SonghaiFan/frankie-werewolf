@@ -1,180 +1,110 @@
 {
   "en": {
-    "headline": "Same room.\nDifferent identities.",
-    "intro": "Play Werewolf face-to-face over local Wi-Fi. Phones deal the roles and guide the night; your group brings the conversation.",
+    "title": "Werewolf Local | Local Wi-Fi Table with Voice Judge",
+    "headline": "Everyone plays.\nNo human judge needed.",
+    "intro": "Host Werewolf face-to-face over local Wi-Fi. One laptop runs the built-in voice judge while everyone joins on their phone by QR code—so nobody sits out to moderate.",
     "open": "Host a local table",
     "nav": [
-      "Overview",
-      "Roles",
-      "Screens"
+      "Highlights",
+      "Screens",
+      "Host"
     ],
-    "concept_title": "Play without sacrificing a moderator.",
-    "concept": "Start a table on one computer and let everyone join from their phone browser.",
+    "features_title": "Why play on Werewolf Local",
+    "features_lead": "Built for real-life gatherings around one table—no accounts, no app installs, and no moderator sacrificed.",
     "features": [
       [
-        "Join by QR or room code",
-        "Pick a nickname and scan the code—no accounts or app installs needed."
+        "No human judge needed",
+        "Everyone at the table gets a seat and a role. Instead of sacrificing one friend to deal cards and track night states, the host app runs the deck, phase order, and round state automatically."
       ],
       [
-        "Private roles & voice cues",
-        "Each phone shows only your role and night actions, while the host announces phases aloud."
+        "Built-in voice judge",
+        "Automated voice judge announcements from the host device guide each night turn and daytime transition smoothly—keeping eyes closed and the table moving without manual prompting."
       ],
       [
-        "Built for real-life talk",
-        "Speak across the room, tap Done to pass the floor, and vote together on screen."
-      ]
-    ],
-    "demo_title": "Ready-made lineups",
-    "demo_note": "Pick a player count to preview classic presets, or toggle any role before starting.",
-    "roles_title": "Six roles",
-    "roles": {
-      "WOLF": [
-        "Wolf",
-        "Coordinate with teammates and choose a target each night."
-      ],
-      "VILLAGER": [
-        "Villager",
-        "Listen closely, spot tells, and vote out the wolves by day."
-      ],
-      "SEER": [
-        "Seer",
-        "Check one player each night to learn if they are Wolf or Good."
-      ],
-      "WITCH": [
-        "Witch",
-        "One save and one poison per game; no self-save after Night 1."
-      ],
-      "GUARD": [
-        "Guard",
-        "Protect one player each night; cannot guard yourself or repeat last night."
-      ],
-      "HUNTER": [
-        "Hunter",
-        "Take one final shot when eliminated, unless poisoned at night."
-      ]
-    },
-    "flow_title": "Night to day",
-    "flow": [
-      [
-        "Reveal roles",
-        "Everyone checks their card privately on their own screen."
-      ],
-      [
-        "Night actions",
-        "Guard, Wolves, Witch, and Seer take turns quietly."
-      ],
-      [
-        "Speak & vote",
-        "Hear the night’s outcome, debate in person, and cast votes."
-      ],
-      [
-        "Resolve the round",
-        "Handle last words or Hunter shots until one side wins."
+        "Local Wi-Fi face-to-face play",
+        "One laptop hosts the room on your local Wi-Fi. Players scan a QR code or enter the room code in their phone browser to view private roles, act silently at night, and vote—while all real conversation stays around the table."
       ]
     ],
     "gallery_title": "Inside the table",
     "captions": [
-      "Host entry and join screen",
-      "Presets, roles, and win rules",
-      "Host lobby with room controls",
-      "Mobile player waiting view"
+      "Host entry and room code join",
+      "Room setup with quick player presets",
+      "Host lobby with QR code and room controls",
+      "Mobile browser player view"
     ],
     "run_title": "Host on your own Wi-Fi",
-    "run": "Start the app on one laptop, connect phones to the same Wi-Fi, and scan the QR code to join. Choose Side Kill or Wipeout rules and deal.",
+    "run": "Start the app on one laptop, connect phones to the same Wi-Fi, and scan the QR code to join right in the browser.",
+    "setup_steps": [
+      [
+        "Start on one laptop",
+        "Launch the local host server on your computer."
+      ],
+      [
+        "Join over local Wi-Fi",
+        "Friends scan the QR code or enter the room code in their phone browser."
+      ],
+      [
+        "Let the voice judge lead",
+        "Everyone takes a seat while the host guides night actions and day transitions."
+      ]
+    ],
     "setup_cta": "Setup guide on GitHub",
     "source": "GitHub",
     "footer": "A Frankie project by Songhai Fan",
-    "skip": "Skip to content",
-    "lineup": "Lineup",
-    "preset": "players"
+    "skip": "Skip to content"
   },
   "zh": {
-    "headline": "同一张桌，\n不同的身份。",
-    "intro": "在同一 Wi-Fi 下一起面杀狼人杀。手机发牌并主持黑夜，面对面的博弈由你们完成。",
+    "title": "Werewolf Local | 局域网同 Wi-Fi 语音法官面杀",
+    "headline": "全员上桌，\n无需真人做法官。",
+    "intro": "一台电脑在同一 Wi-Fi 下开启局域网房间，内置语音法官自动主持黑夜与流程；大家用手机扫码看牌、夜间行动与投票，把最真实的推理留在面对面的牌桌上。",
     "open": "本地开一桌",
     "nav": [
-      "玩法",
-      "身份",
-      "界面"
+      "核心亮点",
+      "真实界面",
+      "局域网开局"
     ],
-    "concept_title": "不用牺牲一位玩家当法官。",
-    "concept": "一台电脑开启房间，其他人用手机浏览器扫码加入，直接开始面杀。",
+    "features_title": "为什么用 Werewolf Local 面杀",
+    "features_lead": "专为线下同桌聚会打造——无需注册账号、不用下载应用，也不用牺牲任何一位朋友坐冷板凳。",
     "features": [
       [
-        "扫码或输码加入",
-        "填个昵称即可入桌，无需注册账号，也不用下载应用。"
+        "无需真人做法官",
+        "在座的每个人都能拿到身份直接上桌，不再牺牲一位朋友替大家发牌记状态。房主端自动完成发牌、夜间顺序与回合推进。"
       ],
       [
-        "私密身份与语音播报",
-        "每部手机只显示自己的身份与夜间操作，房主设备自动播报阶段提示。"
+        "语音法官主持",
+        "房主设备内置语音法官自动播报，顺畅衔接天黑闭眼、各环节行动与天亮过渡，无需人工念词提示。"
       ],
       [
-        "专注面对面讨论",
-        "现场自由发言，说完点击过麦，白天直接在手机上投票。"
-      ]
-    ],
-    "demo_title": "开局角色预设",
-    "demo_note": "点击人数预览经典配置，开局前也可以自由增减角色。",
-    "roles_title": "六种身份",
-    "roles": {
-      "WOLF": [
-        "狼人",
-        "夜间与队友商议，共同选择袭击目标。"
-      ],
-      "VILLAGER": [
-        "村民",
-        "白天倾听发言、寻找破绽并投票放逐。"
-      ],
-      "SEER": [
-        "预言家",
-        "每晚查验一名玩家，确认其为狼人或好人。"
-      ],
-      "WITCH": [
-        "女巫",
-        "整局拥有一瓶解药与一瓶毒药，首夜后不可自救。"
-      ],
-      "GUARD": [
-        "守卫",
-        "每晚守护一名玩家，不能自守，也不能连守同一人。"
-      ],
-      "HUNTER": [
-        "猎人",
-        "出局时可开枪带走一人，被毒杀时无法开枪。"
-      ]
-    },
-    "flow_title": "昼夜节奏",
-    "flow": [
-      [
-        "查看身份",
-        "开局后各自在手机上私下确认身份。"
-      ],
-      [
-        "黑夜行动",
-        "守卫、狼人、女巫与预言家依次完成行动。"
-      ],
-      [
-        "发言与投票",
-        "公布昨夜结果，依次发言并投票放逐。"
-      ],
-      [
-        "结算推进",
-        "处理遗言或猎人开枪，直到决出胜负。"
+        "局域网同 Wi-Fi 面杀",
+        "一台电脑在本地 Wi-Fi 下建房，大家用手机浏览器扫码或输入房间号即可入桌，私密查看身份、静默完成夜间操作与投票，所有交流与推理都面对面进行。"
       ]
     ],
     "gallery_title": "真实界面",
     "captions": [
-      "首页与加入房间入口",
-      "人数预设、角色与胜负规则",
-      "房主大厅与房间控制",
-      "手机端玩家等待界面"
+      "房主开房与输码加入入口",
+      "房间配置与人数预设面板",
+      "房主大厅、扫码入桌与控场界面",
+      "手机浏览器玩家视图"
     ],
     "run_title": "在同一 Wi-Fi 下开局",
-    "run": "在一台电脑上启动应用，让所有手机连接同一 Wi-Fi，扫码或输入房间号即可上桌，支持屠边与屠城规则。",
+    "run": "在一台电脑上启动应用，让所有手机连接同一 Wi-Fi，用浏览器扫码或输入房间号即可直接上桌。",
+    "setup_steps": [
+      [
+        "一台电脑建房",
+        "在主机电脑上启动本地服务并打开房主页面。"
+      ],
+      [
+        "同 Wi-Fi 扫码入桌",
+        "大家连入同一 Wi-Fi，手机浏览器扫码或输码加入房间。"
+      ],
+      [
+        "交给语音法官主持",
+        "全员各自拿牌，跟随房主语音播报畅快面杀。"
+      ]
+    ],
     "setup_cta": "前往 GitHub 查看启动说明",
     "source": "GitHub",
     "footer": "Songhai Fan 的 Frankie 项目",
-    "skip": "跳至内容",
-    "lineup": "角色组成",
-    "preset": "人"
+    "skip": "跳至内容"
   }
 }
