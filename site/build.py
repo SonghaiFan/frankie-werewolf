@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """Independent bilingual Werewolf Local landing page generator."""
 import argparse
@@ -163,9 +164,12 @@ def build(repo, out):
     _build_native_intro(repo, out)
     _add_family_navigation(repo, out)
 
+# Compose the public landing after source-derived demonstrations are built.
+_original_build = build
+def build(repo, out, *args, **kwargs):
+    _original_build(repo, out, *args, **kwargs)
+    from landing import redesign
+    redesign(repo, out)
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="_site")
-    a = ap.parse_args()
-    build(Path(__file__).resolve().parents[1], Path(a.out).resolve())
+if __name__=='__main__':
+ ap=argparse.ArgumentParser();ap.add_argument('--out',default='_site');a=ap.parse_args();build(Path(__file__).resolve().parents[1],Path(a.out).resolve())
