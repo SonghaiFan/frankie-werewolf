@@ -170,6 +170,7 @@ def build(repo, out, *args, **kwargs):
     _original_build(repo, out, *args, **kwargs)
     from landing import redesign
     redesign(repo, out)
+    _add_family_navigation(repo, out)
 
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--out',default='_site');a=ap.parse_args();build(Path(__file__).resolve().parents[1],Path(a.out).resolve())
