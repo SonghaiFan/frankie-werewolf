@@ -1,9 +1,15 @@
-# Frankie Werewolf branding
+# Branding
 
-Selected artwork installed 2026-11-27. Source: `visual-review/2026-11-25/icon-redesign/selected/werewolf/symbol.svg` (SHA256 `32d5a59fe5eedc6397b9624706694473aef09b684d1a3d7c615a3df13e57eb76`).
+Selected 2026-11-27 (source SVG SHA256 `32d5a59fe5eedc6397b9624706694473aef09b684d1a3d7c615a3df13e57eb76`).
 
-Use `/frankie-werewolf-lockup.svg` on light surfaces and `/frankie-werewolf-lockup-dark.svg` on dark surfaces. Original Frankie signature and outlined product lettering are retained. `/favicon.svg`, PNG/ICO, Apple touch icon and `site.webmanifest` share the app icon. Theme color: `#4F46E5`. Cards remains unchanged; pending Werewolf Wi-Fi refinement is excluded. No deployment is implied.
+| File in `client/public/` | Use |
+| --- | --- |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | App icon for tabs and home screens |
+| `frankie-werewolf-symbol.svg` | Symbol in the app's landing header |
+| `frankie-werewolf-lockup.svg` / `-lockup-dark.svg` | Optional standalone lockups for light / dark surfaces |
+| `frankie-signature.svg` | Original Frankie signature |
+| `werewolf.svg` | Social preview image (`og:image`) in `client/index.html` |
 
-## Contextual presentation · 2026-11-27
+App theme colour: `#4F46E5`. The app's own typography and layout take priority; don't replace in-app headings with the lockup.
 
-The application’s existing typography and layout take priority. Keep native product lettering, the original Frankie signature where it already belongs, and the selected app icon for favicon/home-screen use. Do not replace in-app headings with the generic outlined family lockup when the styles conflict. The stored lockups are optional standalone brand assets, not mandatory header components. Introduction pages retain their own existing typography.
+README icons and signature live in `.github/brand/`. The introduction page reuses `favicon.svg`.
