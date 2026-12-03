@@ -6,6 +6,9 @@
 
 <p align="center"><img src="site/assets/standard-table.gif" width="70%" alt="房主在桌面浏览器中满桌开局">&nbsp;<img src="site/assets/player-mobile.gif" width="20.2%" alt="手机玩家查看身份并提交首夜行动"></p>
 
+> [!IMPORTANT]
+> 电脑和所有手机必须连同一个 Wi-Fi。
+
 ## 用 AI 开房
 
 把这句话发给能操作现场电脑的 AI 智能体：
@@ -22,7 +25,7 @@ npx skills add SonghaiFan/frankie-werewolf --skill frankie-werewolf
 
 ## 自己运行
 
-现场电脑需要 Node.js 22.12+。所有人连同一个 Wi-Fi。
+现场电脑需要 Node.js 22.12+。
 
 ```sh
 git clone https://github.com/SonghaiFan/frankie-werewolf.git
@@ -32,6 +35,8 @@ npm run room -- --players 9   # 6、9 或 12
 ```
 
 终端输出二维码和加入链接。大家扫同一张码，第一个入座的人是房主；满员后房主点「开始游戏」，提示从房主手机播报。
+
+房主可在等待页打开「Settings」调整配置：人数预设（6、9、12，需在其他人入座前选）、狼人数、神职（预言家、女巫、守卫、猎人）和胜利条件。
 
 <details>
 <summary>开局前确认</summary>

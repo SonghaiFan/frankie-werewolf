@@ -35,6 +35,9 @@ h1{font-size:clamp(44px,7vw,96px);line-height:1.12;font-weight:600;letter-spacin
 @media (hover:hover) and (pointer:fine){.copy:hover{background:var(--primary-hi)}}
 .copy:active{transform:scale(.985)}
 
+.notes{list-style:none;margin:16px 0 0;padding:0;max-width:760px;color:var(--muted);font-size:15px}
+.notes strong{color:var(--ink);font-weight:500}
+.notes li+li{margin-top:4px}
 .manual{margin-top:24px;max-width:760px;color:var(--muted);font-size:15px}
 .manual summary{cursor:pointer;list-style:none;display:inline-flex;gap:8px}
 .manual summary::-webkit-details-marker{display:none}
