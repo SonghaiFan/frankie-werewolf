@@ -1,6 +1,6 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>本地狼人杀</h1>
 
-<p align="center"><b>聚会面杀，全员上桌。</b><br>App 当法官，房主也能一起玩。</p>
+<p align="center"><b>聚会面杀，全员上桌。</b><br>App 当法官，所有人都能一起玩。</p>
 
 <p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/">项目介绍</a> · <a href="https://songhaifan.github.io/frankie-werewolf/llms.txt">llms.txt</a> · <a href="docs/guide.md">项目指南</a></p>
 

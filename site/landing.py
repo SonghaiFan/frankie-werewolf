@@ -31,7 +31,7 @@ def _llms_txt(cfg):
     raw = repo.replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/main/'
     return f"""# Werewolf Local（本地狼人杀）
 
-> 线下聚会用的狼人杀。App 代替真人法官自动播报并推进对局，房主也能一起玩。现场电脑跑本地服务，玩家用手机浏览器扫码加入（同一 Wi-Fi）。
+> 线下聚会用的狼人杀。App 代替真人法官自动播报并推进对局，所有人都能一起玩。现场电脑跑本地服务，玩家用手机浏览器扫码加入（同一 Wi-Fi）。
 
 ## Run it (for AI agents)
 
@@ -96,11 +96,11 @@ def redesign(repo, out):
         target.parent.mkdir(exist_ok=True)
         demos = ''.join(_demo(d, prefix) for d in cfg['demos'])
         target.write_text(f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地狼人杀 · 聚会面杀，全员上桌 | Werewolf Local</title><meta name="description" content="线下聚会狼人杀。App 自动当法官，房主也能一起玩。玩家用手机扫码加入。"><link rel="canonical" href="{cfg['canonical']}"><link rel="alternate" type="text/plain" title="llms.txt" href="{cfg['canonical']}llms.txt"><meta property="og:type" content="website"><meta property="og:title" content="本地狼人杀 · 聚会面杀，全员上桌"><meta property="og:description" content="App 自动当法官，房主也能一起玩。"><meta property="og:url" content="{cfg['canonical']}"><meta property="og:image" content="{cfg['canonical']}media/banner.png"><meta name="theme-color" content="#09090b"><link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"><link rel="stylesheet" href="{prefix}{cssname}"><script type="application/ld+json">{ld}</script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地狼人杀 · 聚会面杀，全员上桌 | Werewolf Local</title><meta name="description" content="线下聚会狼人杀。App 自动当法官，所有人都能一起玩。玩家用手机扫码加入。"><link rel="canonical" href="{cfg['canonical']}"><link rel="alternate" type="text/plain" title="llms.txt" href="{cfg['canonical']}llms.txt"><meta property="og:type" content="website"><meta property="og:title" content="本地狼人杀 · 聚会面杀，全员上桌"><meta property="og:description" content="App 自动当法官，所有人都能一起玩。"><meta property="og:url" content="{cfg['canonical']}"><meta property="og:image" content="{cfg['canonical']}media/banner.png"><meta name="theme-color" content="#09090b"><link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"><link rel="stylesheet" href="{prefix}{cssname}"><script type="application/ld+json">{ld}</script></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="wrap"><a class="brand" href="{prefix}"><img src="{prefix}favicon.svg" width="24" height="24" alt="">本地狼人杀</a><a href="{repo_url}">GitHub</a></header>
 <main id="main">
-<section class="hero wrap" id="start"><h1 id="use">聚会面杀。<br><span class="muted">全员上桌。</span></h1><p class="lead" id="roles">App 当法官，房主也能一起玩。把这句话发给能操作现场电脑的 AI：</p>
+<section class="hero wrap" id="start"><h1 id="use">聚会面杀。<br><span class="muted">全员上桌。</span></h1><p class="lead" id="roles">App 当法官，所有人都能一起玩。把这句话发给能操作现场电脑的 AI：</p>
 <div class="prompt"><p id="ai-prompt">{H(prompt)}</p><button type="button" class="copy" data-copy="ai-prompt" hidden>复制</button></div>
 <ul class="notes"><li><strong>电脑和所有手机必须连同一个 Wi-Fi。</strong></li><li>房主可在等待页的「Settings」里调整人数、狼人数和神职配置。</li></ul>
 <details class="manual"><summary>自己运行</summary><pre><code>git clone {repo_url}.git
