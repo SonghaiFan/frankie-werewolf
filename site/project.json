@@ -13,37 +13,37 @@
   },
   "steps": {
     "en": [
-      "Start the server and client on the host computer.",
-      "Connect phones to the same Wi-Fi and join the room.",
-      "Choose the setup and follow the judge through day and night."
+      "Run `npm run room` on a computer on the party Wi-Fi, or ask an AI agent to.",
+      "Everyone scans the same QR code on the same Wi-Fi; the first to join is the host.",
+      "The host adjusts roles in Settings and starts; the app judges day and night."
     ],
     "zh": [
-      "在主机电脑启动服务端与客户端。",
-      "手机连接同一 Wi-Fi 后加入房间。",
-      "选择配置，跟随法官推进昼夜流程。"
+      "在连着聚会 Wi-Fi 的电脑上运行 `npm run room`，或交给 AI 智能体。",
+      "所有人连同一个 Wi-Fi 扫同一张码，第一个入座的人是房主。",
+      "房主在 Settings 调整角色后开局，App 主持昼夜流程。"
     ]
   },
   "media": [
     {
-      "src": "docs/readme/assets/ui.png",
+      "src": "site/assets/standard-table.png",
       "caption": {
-        "en": "Current product interface and original assets.",
-        "zh": "项目真实界面或原始素材。"
+        "en": "Host view: a full 9-player table ready to start.",
+        "zh": "房主视角：9 人满桌，准备开局。"
       },
       "crop": [
-        478,
-        360,
-        752,
-        523
+        0,
+        0,
+        900,
+        563
       ],
       "source_size": [
-        1708,
-        1245
+        900,
+        563
       ]
     }
   ],
   "art_note": {
-    "en": "Current product interface and original assets.",
-    "zh": "素材来自项目当前界面与原始资源。"
+    "en": "Recorded from the current app.",
+    "zh": "素材录自当前应用。"
   }
 }
