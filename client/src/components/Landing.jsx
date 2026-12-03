@@ -158,7 +158,7 @@ export default function Landing() {
 
       <footer className="relative mt-6 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-muted">
         <span className="text-[9px] uppercase tracking-[0.3em]">Local Network v1.1</span>
-        <a href="https://github.com/SonghaiFan" className="text-xs text-zinc-400 hover:text-ink hover:underline">{t("author")}</a>
+        <a href="https://github.com/SonghaiFan" className="text-xs text-zinc-400 hover:text-ink hover:underline">Made by Songhai Fan</a>
       </footer>
     </div>
   );

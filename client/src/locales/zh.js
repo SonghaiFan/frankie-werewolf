@@ -1,5 +1,4 @@
 const zh = {
-  author: "范松海",
   // --- 基础 UI / COMMON ---
   close: "关闭",
   error: "错误",

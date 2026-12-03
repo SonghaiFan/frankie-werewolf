@@ -1,5 +1,4 @@
 const en = {
-  author: "Made by Songhai Fan",
   // --- COMMON / UI ---
   close: "CLOSE",
   error: "ERROR",
