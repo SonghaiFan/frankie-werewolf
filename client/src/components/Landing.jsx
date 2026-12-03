@@ -90,7 +90,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col items-center justify-center p-6 bg-zinc-950 text-ink relative overflow-hidden transition-colors duration-500">
+    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-center px-6 pb-8 pt-16 bg-zinc-950 text-ink relative overflow-hidden transition-colors duration-500">
       {/* Background Layers */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         {/* Base Gloom Gradient */}
@@ -156,10 +156,10 @@ export default function Landing() {
         )}
       </div>
 
-      {/* Minimal Footer */}
-      <div className="absolute bottom-6 flex flex-wrap items-center justify-center gap-2 text-[9px] text-muted uppercase tracking-[0.3em]">
-<a href="https://github.com/SonghaiFan" style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "#b4b4bb" }}>songhai fan/范松海</a><span>Local Network v1.1</span>
-      </div>
+      <footer className="relative mt-6 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-muted">
+        <span className="text-[9px] uppercase tracking-[0.3em]">Local Network v1.1</span>
+        <a href="https://github.com/SonghaiFan" className="text-xs text-zinc-400 hover:text-ink hover:underline">{t("author")}</a>
+      </footer>
     </div>
   );
 }
