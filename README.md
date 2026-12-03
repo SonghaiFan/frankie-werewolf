@@ -1,45 +1,48 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>本地狼人杀</h1>
 
-<p align="center"><b>聚会面杀，全员上桌。App 自动播报和推进对局，房主也能一起玩。</b></p>
+<p align="center"><b>聚会面杀，全员上桌。</b><br>App 当法官，房主也能一起玩。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">项目指南</a> · <a href="https://github.com/SonghaiFan/frankie-werewolf/issues">Issues</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/">项目介绍</a> · <a href="https://songhaifan.github.io/frankie-werewolf/llms.txt">llms.txt</a> · <a href="docs/guide.md">项目指南</a></p>
 
-<p align="center"><img src="site/assets/player-mobile.gif" width="300" alt="标准 9 人局演示：手机玩家查看身份并提交首夜行动"></p>
+<p align="center"><img src="site/assets/standard-table.gif" height="300" alt="房主在桌面浏览器中满桌开局">&nbsp;&nbsp;<img src="site/assets/player-mobile.gif" height="300" alt="手机玩家查看身份并提交首夜行动"></p>
 
-## 本地运行
+## 用 AI 开房
 
-在聚会现场的电脑上安装 Node.js 22.12+ 和 npm，再从仓库根目录运行：
+把这句话发给能操作现场电脑的 AI 智能体：
 
-```sh
-git clone https://github.com/SonghaiFan/frankie-werewolf.git
-cd frankie-werewolf
-npm ci
-npm run build --prefix client
-npm run room -- --players 9
+```text
+克隆 https://github.com/SonghaiFan/frankie-werewolf，按仓库里 skills/frankie-werewolf/SKILL.md 开一桌 9 人狼人杀，把二维码发给我。
 ```
 
-命令会启动或复用局域网服务，并输出加入链接与二维码 PNG 的路径。支持 6、9、12 人预设。
-
-1. 所有人连上与电脑相同的 Wi-Fi，扫码或打开链接，在手机浏览器里填写昵称。
-2. 第一位成功加入的玩家成为房主。其他玩家通过同一张码入座并点「准备」。
-3. 满员后，房主在手机上点「开始游戏」。房主手机播放中文法官提示，房主照常参与对局。
-
-### 注意事项
-
-- 二维码生成后 30 分钟内须有人首次入座。超时后重新运行开房命令。
-- 对局期间让电脑保持唤醒、服务持续运行。房间状态保存在服务进程中，服务重启会清空房间。
-- 房主手机请保持页面在前台并打开声音。刷新时使用原来的浏览器标签页返回房间。
-- 无法加入时，先确认使用的是二维码里的局域网地址，再检查访客 Wi-Fi 的设备隔离、电脑防火墙和 VPN。电脑有多个网络接口时，可用 `--host <电脑的 Wi-Fi IPv4>` 指定二维码地址。
-
-也可运行 `npm start`，在手机上用 Vite 输出的 Network 地址打开 App。通过页面「创建新游戏」建房时，创建者就是房主。
-
-### 用 AI 开房
+或先安装 Skill，之后直接说「开一桌 9 人狼人杀」：
 
 ```sh
 npx skills add SonghaiFan/frankie-werewolf --skill frankie-werewolf
 ```
 
-对能在现场电脑执行命令的智能体说「开一桌 9 人狼人杀」。Skill 会启动服务并返回二维码，玩家用手机完成对局。[查看 Skill](skills/frankie-werewolf/SKILL.md)
+## 自己运行
+
+现场电脑需要 Node.js 22.12+。所有人连同一个 Wi-Fi。
+
+```sh
+git clone https://github.com/SonghaiFan/frankie-werewolf.git
+cd frankie-werewolf
+npm ci && npm run build --prefix client
+npm run room -- --players 9   # 6、9 或 12
+```
+
+终端输出二维码和加入链接。大家扫同一张码，第一个入座的人是房主；满员后房主点「开始游戏」，提示从房主手机播报。
+
+<details>
+<summary>开局前确认</summary>
+
+- 二维码生成后 30 分钟内须有人首次入座，超时重新开房。
+- 电脑保持唤醒、服务持续运行。服务重启会清空房间。
+- 房主手机保持页面在前台并打开声音。刷新时用原来的标签页返回。
+- 连不上时，检查访客 Wi-Fi 隔离、防火墙和 VPN。多网卡时用 `--host <电脑的 Wi-Fi IPv4>` 指定地址。
+- 也可运行 `npm start`，用 Vite 输出的 Network 地址在手机上直接建房，创建者即房主。
+
+</details>
 
 ## 技术栈与目录结构
 
