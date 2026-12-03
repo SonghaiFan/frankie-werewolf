@@ -157,8 +157,8 @@ export default function Landing() {
       </div>
 
       {/* Minimal Footer */}
-      <div className="absolute bottom-6 text-[9px] text-muted/20 uppercase tracking-[0.3em]">
-<a href="https://github.com/SonghaiFan" aria-label="Made by Songhai Fan" style={{ display: "inline-flex", alignItems: "center", padding: "6px", color: "inherit",  }}><span aria-hidden="true" style={{ display: "block", width: 76, height: 26, backgroundColor: "currentColor", mask: "url(/frankie-signature.svg) center / contain no-repeat", WebkitMask: "url(/frankie-signature.svg) center / contain no-repeat" }} /></a><span>Local Network v1.1</span>
+      <div className="absolute bottom-6 flex flex-wrap items-center justify-center gap-2 text-[9px] text-muted uppercase tracking-[0.3em]">
+<a href="https://github.com/SonghaiFan" style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "#b4b4bb" }}>songhai fan/范松海</a><span>Local Network v1.1</span>
       </div>
     </div>
   );
