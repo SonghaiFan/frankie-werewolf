@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">项目指南</a> · <a href="https://github.com/SonghaiFan/frankie-werewolf/issues">Issues</a></p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="本地狼人杀应用界面"></p>
+<p align="center"><img src="site/assets/player-mobile.gif" width="300" alt="标准 9 人局演示：手机玩家查看身份并提交首夜行动"></p>
 
 ## 本地运行
 
