@@ -18,6 +18,7 @@ export function useGameAmbience(phase, isHost) {
     let context;
     let volume;
     let track;
+    let rooster;
     let scene;
     let ducked = false;
     let revision = 0;
@@ -40,10 +41,33 @@ export function useGameAmbience(phase, isHost) {
       return buffers.get(name);
     }
 
-    async function playScene() {
+    async function playRooster(request) {
+      try {
+        const buffer = await loadBuffer("rooster");
+        if (request !== revision || context.state !== "running") return;
+
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(volume);
+        source.onended = () => {
+          source.disconnect();
+          if (rooster === source) rooster = undefined;
+        };
+        source.start();
+        rooster = source;
+      } catch (error) {
+        if (!loading.signal.aborted) console.warn("Dawn sound could not be played", error);
+      }
+    }
+
+    async function playScene(dawn = false) {
       const request = ++revision;
       if (context?.state !== "running") return;
 
+      if (rooster) {
+        rooster.stop();
+        rooster = undefined;
+      }
       const now = context.currentTime;
       if (track) {
         track.gain.gain.cancelScheduledValues(now);
@@ -52,6 +76,9 @@ export function useGameAmbience(phase, isHost) {
         track = undefined;
       }
       if (!scene) return;
+
+      if (scene === "night") void loadBuffer("rooster").catch(() => {});
+      if (dawn) void playRooster(request);
 
       try {
         const buffer = await loadBuffer(scene);
@@ -79,8 +106,9 @@ export function useGameAmbience(phase, isHost) {
 
     player.current = {
       setScene(next) {
+        const dawn = scene === "night" && next === "day";
         scene = next;
-        void playScene();
+        void playScene(dawn);
       },
       setDucked(speaking) {
         ducked = speaking;
