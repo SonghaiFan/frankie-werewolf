@@ -50,6 +50,7 @@ const en = {
   select_vote_target: "Select a player to vote for!",
   game_over: "GAME OVER",
   play_again: "PLAY AGAIN",
+  seats_filled: "{{count}} / {{total}} players seated",
   reboot: "REBOOT SYSTEM",
   admin_skip: "(Admin Skip)",
 

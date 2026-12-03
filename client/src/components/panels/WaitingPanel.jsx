@@ -9,7 +9,7 @@ export default function WaitingPanel({ gameConfig, setGameConfig }) {
   const { t } = useTranslation();
   const { roomId, myId, hostId, gameState, serverIP, actions } =
     useGameContext();
-  const { players } = gameState;
+  const { players, expectedPlayers } = gameState;
   const isHost = hostId === myId;
   const isReady = players && players[myId] && players[myId].isReady;
   const onPlayerReady = actions.onPlayerReady;
@@ -28,10 +28,16 @@ export default function WaitingPanel({ gameConfig, setGameConfig }) {
   const joinUrl = `${window.location.protocol}//${effectiveHost}:${window.location.port}/?room=${roomId}`;
 
   const canStart =
-    players && Object.values(players).every((p) => p.id === myId || p.isReady);
+    players && (!expectedPlayers || playerCount === expectedPlayers) &&
+    Object.values(players).every((p) => p.id === myId || p.isReady);
 
   return (
     <PanelSection className="flex flex-col gap-3">
+      {expectedPlayers && (
+        <p className="text-center text-xs text-muted" role="status">
+          {t("seats_filled", { count: playerCount, total: expectedPlayers })}
+        </p>
+      )}
       {showQRCode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-6 animate-in">
           <div className="bg-surface p-6 rounded-[var(--radius-lg)] border border-border shadow-2xl max-w-sm w-full relative">

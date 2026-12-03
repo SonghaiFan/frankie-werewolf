@@ -51,6 +51,7 @@ function buildPublicState(game) {
     hunterDeadId: game.hunterDeadId,
     pkCandidates: game.pkCandidates,
     hostId: game.hostId,
+    expectedPlayers: game.expectedPlayers,
     winner: game.winner,
     config: game.initialConfig,
   };

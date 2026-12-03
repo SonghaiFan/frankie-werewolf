@@ -9,12 +9,24 @@ import LandingHeader from "./landing/LandingHeader";
 
 export default function Landing() {
   const { t, i18n } = useTranslation();
-  const [name, setName] = useState("");
-  const [roomId, setRoomId] = useState("");
+  const [entry] = useState(() => {
+    const room = new URLSearchParams(window.location.search).get("room")?.toUpperCase();
+    const savedRoom = sessionStorage.getItem("werewolf_room");
+    const pid = sessionStorage.getItem("werewolf_pid");
+    const reconnectToken = sessionStorage.getItem("werewolf_reconnect");
+    return {
+      room,
+      rejoin: savedRoom && pid && (!room || room === savedRoom)
+        ? { roomId: savedRoom, pid, reconnectToken }
+        : null,
+    };
+  });
+  const [name, setName] = useState(() => `Player ${Math.floor(Math.random() * 9000) + 1000}`);
+  const [roomId, setRoomId] = useState(entry.room || "");
   const [latestRoom, setLatestRoom] = useState(null);
   const [error, setError] = useState("");
-  const [view, setView] = useState("home"); // 'home', 'host', 'manual'
-  const [isRejoining, setIsRejoining] = useState(false);
+  const [view, setView] = useState(entry.room ? "manual" : "home");
+  const [isRejoining, setIsRejoining] = useState(Boolean(entry.rejoin));
 
   // Game Settings State
   const [gameConfig, setGameConfig] = useState({
@@ -32,56 +44,29 @@ export default function Landing() {
   };
 
   useEffect(() => {
-    // Auto-Rejoin Logic
-    const storedRoom = sessionStorage.getItem("werewolf_room");
-    const storedPid = sessionStorage.getItem("werewolf_pid");
-
-    if (storedRoom && storedPid) {
-      setIsRejoining(true);
-      if (!socket.connected) socket.connect();
-
-      const attemptRejoin = () => {
-        console.log(
-          `[Landing] Attempting auto-rejoin to ${storedRoom} with PID ${storedPid}`
-        );
-        socket.emit("join_game", {
-          roomId: storedRoom,
-          name: "Rejoining...",
-          pid: storedPid,
-        });
-      };
-
-      if (socket.connected) attemptRejoin();
-      else socket.once("connect", attemptRejoin);
-
-      // Fallback timeout if stuck
-      setTimeout(() => setIsRejoining(false), 5000);
-    }
-
-    // Parse URL params
-    const params = new URLSearchParams(window.location.search);
-    const roomParam = params.get("room");
-    if (roomParam) {
-      setRoomId(roomParam.toUpperCase());
-      setView("manual"); // Go straight to manual join view if room provided
-    }
-
-    // Random Name
-    const randomId = Math.floor(Math.random() * 9000) + 1000;
-    setName(`Player ${randomId}`);
-
-    // Socket Connection for Discovery
-    if (!socket.connected) socket.connect();
-
     function onLatestRoom({ roomId }) {
       setLatestRoom(roomId);
     }
 
+    function attemptRejoin() {
+      socket.emit("join_game", { ...entry.rejoin, name: "Rejoining..." });
+    }
+
     socket.on("latest_room", onLatestRoom);
+    let timeout;
+    if (entry.rejoin) {
+      if (socket.connected) attemptRejoin();
+      else socket.once("connect", attemptRejoin);
+      timeout = setTimeout(() => setIsRejoining(false), 5000);
+    }
+    if (!socket.connected) socket.connect();
+
     return () => {
       socket.off("latest_room", onLatestRoom);
+      socket.off("connect", attemptRejoin);
+      clearTimeout(timeout);
     };
-  }, []);
+  }, [entry]);
 
   if (isRejoining) {
     return (

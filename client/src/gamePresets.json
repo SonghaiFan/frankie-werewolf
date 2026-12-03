@@ -1,0 +1,5 @@
+{
+  "6": { "wolves": 2, "seer": true, "witch": true, "guard": false, "hunter": false, "winCondition": "wipeout" },
+  "9": { "wolves": 3, "seer": true, "witch": true, "guard": false, "hunter": true, "winCondition": "wipeout" },
+  "12": { "wolves": 4, "seer": true, "witch": true, "guard": true, "hunter": true, "winCondition": "wipeout" }
+}

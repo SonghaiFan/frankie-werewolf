@@ -7,11 +7,12 @@ import GameContext from "../context/GameContext";
 import { useGameState } from "../hooks/useGameState";
 import { useGameActions } from "../hooks/useGameActions";
 import { useVoiceJudge } from "../hooks/useVoiceJudge";
+import { useGameAmbience } from "../hooks/useGameAmbience";
 
 export default function GameRoom({ roomId, myId, onExit, serverIP }) {
   const { t } = useTranslation();
   const { gameState, inspectedPlayers, setInspectedPlayers } =
-    useGameState(socket);
+    useGameState(socket, roomId);
   const { phase } = gameState;
   const { actions, selectedTarget, setSelectedTarget } = useGameActions({
     socket,
@@ -21,7 +22,8 @@ export default function GameRoom({ roomId, myId, onExit, serverIP }) {
     t,
   });
 
-  useVoiceJudge(socket, gameState, myId);
+  const setJudgeSpeaking = useGameAmbience(phase, Boolean(myId && gameState.hostId === myId));
+  useVoiceJudge(socket, gameState, myId, setJudgeSpeaking);
 
   const mePlayer = gameState.players[myId] || {
     ...gameState.me,

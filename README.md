@@ -1,6 +1,6 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/brand/icon-dark.svg"><img src=".github/brand/icon-light.svg" width="56" height="56" alt=""></picture><br>本地狼人杀</h1>
 
-<p align="center"><b>连上同一个 Wi-Fi，打开房间，让游戏从白天走向黑夜。</b></p>
+<p align="center"><b>聚会面杀，全员上桌。App 自动播报和推进对局，房主也能一起玩。</b></p>
 
 <p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/zh/">项目介绍</a> · <a href="docs/guide.md">项目指南</a> · <a href="https://github.com/SonghaiFan/frankie-werewolf/issues">Issues</a></p>
 
@@ -8,16 +8,38 @@
 
 ## 本地运行
 
-前置要求：Node.js 18+ 与 npm。无需配置环境变量或外部 API 密钥；根目录 `postinstall` 会自动安装 `client/` 依赖。
+在聚会现场的电脑上安装 Node.js 22.12+ 和 npm，再从仓库根目录运行：
 
 ```sh
 git clone https://github.com/SonghaiFan/frankie-werewolf.git
 cd frankie-werewolf
 npm ci
-npm start
+npm run build --prefix client
+npm run room -- --players 9
 ```
 
-启动后打开终端输出的 Vite 前端地址，同局域网下的手机浏览器通过主机电脑的局域网 IP 加入房间。
+命令会启动或复用局域网服务，并输出加入链接与二维码 PNG 的路径。支持 6、9、12 人预设。
+
+1. 所有人连上与电脑相同的 Wi-Fi，扫码或打开链接，在手机浏览器里填写昵称。
+2. 第一位成功加入的玩家成为房主。其他玩家通过同一张码入座并点「准备」。
+3. 满员后，房主在手机上点「开始游戏」。房主手机播放中文法官提示，房主照常参与对局。
+
+### 注意事项
+
+- 二维码生成后 30 分钟内须有人首次入座。超时后重新运行开房命令。
+- 对局期间让电脑保持唤醒、服务持续运行。房间状态保存在服务进程中，服务重启会清空房间。
+- 房主手机请保持页面在前台并打开声音。刷新时使用原来的浏览器标签页返回房间。
+- 无法加入时，先确认使用的是二维码里的局域网地址，再检查访客 Wi-Fi 的设备隔离、电脑防火墙和 VPN。电脑有多个网络接口时，可用 `--host <电脑的 Wi-Fi IPv4>` 指定二维码地址。
+
+也可运行 `npm start`，在手机上用 Vite 输出的 Network 地址打开 App。通过页面「创建新游戏」建房时，创建者就是房主。
+
+### 用 AI 开房
+
+```sh
+npx skills add SonghaiFan/frankie-werewolf --skill frankie-werewolf
+```
+
+对能在现场电脑执行命令的智能体说「开一桌 9 人狼人杀」。Skill 会启动服务并返回二维码，玩家用手机完成对局。[查看 Skill](skills/frankie-werewolf/SKILL.md)
 
 ## 技术栈与目录结构
 
@@ -33,6 +55,7 @@ npm start
 | 命令 | 说明 |
 | --- | --- |
 | `npm start` / `npm run dev` | 并行启动后端（`nodemon`）与 Vite 前端开发服务器 |
+| `npm run room -- --players 9` | 启动已构建的局域网 App，生成首位玩家可认领的房间二维码 |
 | `npm run server` | 仅启动 Express / Socket.IO 后端服务 |
 | `npm run client` | 仅启动 `client/` 下的 Vite 开发服务器 |
 | `npm run lint --prefix client` | 运行客户端 ESLint 检查 |

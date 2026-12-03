@@ -5,7 +5,9 @@ const path = require("path");
 const fs = require("fs");
 const cors = require("cors");
 const os = require("os");
+const { randomBytes, randomUUID } = require("node:crypto");
 const { WerewolfGame, PHASES } = require("./game");
+const presets = require("../client/src/gamePresets.json");
 
 // Helper to get Local LAN IP
 function getLocalExternalIP() {
@@ -39,6 +41,43 @@ const SERVER_IP = getLocalExternalIP();
 console.log(`[System] Detected Local Server IP: ${SERVER_IP}`);
 
 const app = express();
+const roomPort = process.env.WEREWOLF_ROOM_PORT;
+const games = new Map();
+const reservations = new Map();
+const reservationLifetime = 30 * 60 * 1000;
+
+function nextRoomId() {
+  let id;
+  do {
+    id = randomBytes(3).toString("hex").toUpperCase();
+  } while (games.has(id) || reservations.has(id));
+  return id;
+}
+
+if (roomPort) {
+  app.use("/_local/rooms", (req, res, next) => {
+    if (req.socket.remoteAddress !== "127.0.0.1" ||
+        req.hostname !== "127.0.0.1" || req.headers.origin) {
+      return res.sendStatus(403);
+    }
+    next();
+  });
+  app.get("/_local/rooms", (_req, res) => res.json({ werewolfRooms: 1, lanHost: SERVER_IP }));
+  app.post("/_local/rooms", express.json({ limit: "1kb" }), (req, res) => {
+    const players = req.body?.players;
+    if (!Number.isInteger(players) || !Object.hasOwn(presets, players)) {
+      return res.status(400).json({ error: "Choose 6, 9 or 12 players." });
+    }
+    const now = Date.now();
+    for (const [id, pending] of reservations) {
+      if (pending.expiresAt <= now) reservations.delete(id);
+    }
+    const roomId = nextRoomId();
+    const expiresAt = now + reservationLifetime;
+    reservations.set(roomId, { players, expiresAt });
+    res.status(201).json({ roomId, expiresAt });
+  });
+}
 app.use(cors());
 
 // Serve static files from the client build folder
@@ -53,7 +92,57 @@ const io = new Server(server, {
   },
 });
 
-const games = new Map(); // RoomID -> WerewolfGame
+function broadcastState(game) {
+  io.sockets.adapter.rooms.get(game.id)?.forEach((socketId) => {
+    const socket = io.sockets.sockets.get(socketId);
+    const pid = game.socketToPid.get(socketId);
+    if (socket && pid) socket.emit("game_state", game.getPlayerState(pid));
+  });
+}
+
+function createGame(roomId, hostId, config) {
+  return new WerewolfGame(
+    roomId,
+    hostId,
+    (text) => io.to(roomId).emit("voice_cue", { text }),
+    broadcastState,
+    config
+  );
+}
+
+function joinReservedGame(socket, game, name, pid, reconnectToken) {
+  let playerId = game.socketToPid.get(socket.id);
+  if (!playerId && pid) {
+    if (!reconnectToken || game.reconnectTokens.get(pid) !== reconnectToken) {
+      return socket.emit("error", "Invalid PID");
+    }
+    const previousSocket = game.players[pid].socketId;
+    game.socketToPid.delete(previousSocket);
+    io.sockets.sockets.get(previousSocket)?.leave(game.id);
+    game.reconnectPlayer(socket.id, pid);
+    playerId = pid;
+  }
+  if (!playerId) {
+    if (game.phase !== PHASES.WAITING) return socket.emit("error", "Game already in progress");
+    if (Object.keys(game.players).length >= game.expectedPlayers) {
+      return socket.emit("error", "Room is full");
+    }
+    if (typeof name !== "string" || !name.trim()) {
+      return socket.emit("error", "Please enter your name");
+    }
+    playerId = randomUUID();
+    game.addPlayer(socket.id, name.trim(), playerId);
+    if (!game.hostId) game.hostId = playerId;
+    game.reconnectTokens.set(playerId, randomBytes(32).toString("base64url"));
+  }
+  socket.join(game.id);
+  socket.emit("joined_success", {
+    roomId: game.id,
+    pid: playerId,
+    reconnectToken: game.reconnectTokens.get(playerId),
+  });
+  broadcastState(game);
+}
 
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
@@ -67,43 +156,10 @@ io.on("connection", (socket) => {
     socket.emit("latest_room", { roomId: latestRoomId });
   }
 
-  // Helper to broadcast state to room
-  const broadcastState = (game) => {
-    const room = io.in(game.id);
-    const sockets = room.allSockets ? room.allSockets() : []; // Varies by version, just iterate logic:
-
-    // We need to send personalized state to each player
-    io.sockets.adapter.rooms.get(game.id)?.forEach((socketId) => {
-      const socket = io.sockets.sockets.get(socketId);
-      if (socket) {
-        const pid = game.socketToPid.get(socketId);
-        // Only send state if we can identify the player (or maybe they are a spectator? for now require pid)
-        if (pid) {
-          socket.emit("game_state", game.getPlayerState(pid));
-        }
-      }
-    });
-  };
-
   socket.on("create_game", ({ name, config, pid }) => {
-    const roomId = Math.random().toString(36).substring(2, 8).toUpperCase();
+    const roomId = nextRoomId();
     const effectivePid = pid || socket.id;
-
-    // Pass callback for voice cues
-    const onVoiceCue = (text) => {
-      io.to(roomId).emit("voice_cue", { text });
-    };
-
-    // Pass callback for state broadcasting (for async transitions)
-    const onGameUpdate = (g) => broadcastState(g);
-
-    const game = new WerewolfGame(
-      roomId,
-      effectivePid,
-      onVoiceCue,
-      onGameUpdate,
-      config
-    );
+    const game = createGame(roomId, effectivePid, config);
 
     game.addPlayer(socket.id, name, effectivePid);
     games.set(roomId, game);
@@ -115,8 +171,23 @@ io.on("connection", (socket) => {
     console.log(`Game created: ${roomId} by ${name} (PID: ${effectivePid})`);
   });
 
-  socket.on("join_game", ({ roomId, name, pid }) => {
-    const game = games.get(roomId);
+  socket.on("join_game", ({ roomId, name, pid, reconnectToken }) => {
+    let game = games.get(roomId);
+    const pending = reservations.get(roomId);
+    if (pending && pending.expiresAt <= Date.now()) reservations.delete(roomId);
+    if (!game && reservations.has(roomId)) {
+      if (pid || typeof name !== "string" || !name.trim()) {
+        return socket.emit("error", "Please enter your name");
+      }
+      game = createGame(roomId, null, presets[pending.players]);
+      game.expectedPlayers = pending.players;
+      game.reconnectTokens = new Map();
+      games.set(roomId, game);
+      reservations.delete(roomId);
+    }
+    if (game?.reconnectTokens) {
+      return joinReservedGame(socket, game, name, pid, reconnectToken);
+    }
     const effectivePid = pid || socket.id;
 
     if (!game) {
@@ -151,7 +222,12 @@ io.on("connection", (socket) => {
     console.log(`User ${name} joined room ${roomId}`);
   });
 
-  // ... (Start game same)
+  socket.on("request_game_state", ({ roomId }) => {
+    const game = games.get(roomId);
+    const pid = game?.socketToPid.get(socket.id);
+    if (pid) socket.emit("game_state", game.getPlayerState(pid));
+  });
+
   socket.on("player_ready", ({ roomId }) => {
     const game = games.get(roomId);
     if (!game) return;
@@ -167,6 +243,8 @@ io.on("connection", (socket) => {
     const game = games.get(roomId);
     if (!game) return;
 
+    if (game.socketToPid.get(socket.id) !== game.hostId) return;
+    if (game.expectedPlayers && Object.keys(game.players).length !== game.expectedPlayers) return;
     game.startGame(config);
     broadcastState(game);
   });
@@ -174,6 +252,7 @@ io.on("connection", (socket) => {
   socket.on("play_again", ({ roomId }) => {
     const game = games.get(roomId);
     if (!game) return;
+    if (game.socketToPid.get(socket.id) !== game.hostId) return;
 
     game.reset();
     broadcastState(game);
@@ -271,7 +350,7 @@ io.on("connection", (socket) => {
 function listenOnPort(serverInstance, portToTry) {
   return new Promise((resolve, reject) => {
     function onError(err) {
-      if (err.code === "EADDRINUSE") {
+      if (!roomPort && err.code === "EADDRINUSE") {
         console.log(`Port ${portToTry} is in use, trying ${portToTry + 1}...`);
         resolve(listenOnPort(serverInstance, portToTry + 1));
       } else {
@@ -287,10 +366,11 @@ function listenOnPort(serverInstance, portToTry) {
   });
 }
 
-const PORT = parseInt(process.env.PORT || "3000", 10);
+const PORT = Number(roomPort || process.env.PORT || 3000);
 listenOnPort(server, PORT)
   .then((actualPort) => {
     console.log(`Server running on port ${actualPort}`);
+    if (roomPort) return;
     const portFilePath = path.join(__dirname, "../.port");
     try {
       fs.writeFileSync(portFilePath, actualPort.toString());
@@ -319,4 +399,5 @@ listenOnPort(server, PORT)
   })
   .catch((err) => {
     console.error("Failed to start server:", err);
+    process.exitCode = 1;
   });

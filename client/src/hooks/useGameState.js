@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export function useGameState(socket) {
+export function useGameState(socket, roomId) {
   const [gameState, setGameState] = useState({
     phase: "WAITING",
     players: {},
@@ -33,13 +33,14 @@ export function useGameState(socket) {
     socket.on("game_state", onGameState);
     socket.on("notification", onNotification);
     socket.on("seer_result", onSeerResult);
+    socket.emit("request_game_state", { roomId });
 
     return () => {
       socket.off("game_state", onGameState);
       socket.off("notification", onNotification);
       socket.off("seer_result", onSeerResult);
     };
-  }, [socket]);
+  }, [socket, roomId]);
 
   return { gameState, setGameState, inspectedPlayers, setInspectedPlayers };
 }

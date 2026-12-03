@@ -1,1 +1,35 @@
-{"name":"Werewolf Local","language":"zh-CN","hero":"host-current.png","canonical":"https://songhaifan.github.io/frankie-werewolf/","repository":"https://github.com/SonghaiFan/frankie-werewolf"}
+{
+  "name": "Werewolf Local",
+  "language": "zh-CN",
+  "hero": "standard-table.png",
+  "demos": [
+    {
+      "id": "standard-table",
+      "device": "desktop",
+      "label": "房主 · 桌面",
+      "still": "standard-table.png",
+      "clip": "standard-table.gif",
+      "width": 900,
+      "height": 563,
+      "title": "满桌开局",
+      "caption": "9 人入座，房主点击开始，系统分发身份。",
+      "alt": "桌面浏览器中的房主视角：满员 9 人房间，8 位玩家在上方，房主与开始游戏按钮在下方",
+      "seconds": 5.5
+    },
+    {
+      "id": "player-mobile",
+      "device": "mobile",
+      "label": "玩家 · 手机",
+      "still": "player-mobile.png",
+      "clip": "player-mobile.gif",
+      "width": 390,
+      "height": 844,
+      "title": "首夜行动",
+      "caption": "2 号查看狼人身份，选定目标并提交，流程进入女巫阶段。",
+      "alt": "手机竖屏中的 2 号玩家视角：狼人身份，座位 04 已选中，下方是击杀目标按钮",
+      "seconds": 6
+    }
+  ],
+  "canonical": "https://songhaifan.github.io/frankie-werewolf/",
+  "repository": "https://github.com/SonghaiFan/frankie-werewolf"
+}

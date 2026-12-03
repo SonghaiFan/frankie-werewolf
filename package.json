@@ -1,17 +1,19 @@
 {
   "name": "frankie-werewolf",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "postinstall": "npm install --prefix client",
     "start": "concurrently \"npm run server\" \"npm run client\"",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "server": "nodemon server/server.js",
-    "client": "npm run dev --prefix client"
+    "client": "npm run dev --prefix client",
+    "room": "node scripts/open-room.cjs"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^4.18.2",
-    "socket.io": "^4.7.2",
-    "cors": "^2.8.5"
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.2"
   },
   "devDependencies": {
     "concurrently": "^8.2.0",

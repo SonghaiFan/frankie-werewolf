@@ -50,6 +50,7 @@ const zh = {
   select_vote_target: "请选择投票对象！",
   game_over: "游戏结束",
   play_again: "再来一局",
+  seats_filled: "已入座 {{count}} / {{total}} 人",
   reboot: "重启系统",
   admin_skip: "(管理员跳过)",
 

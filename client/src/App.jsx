@@ -22,9 +22,11 @@ function App() {
            // Note: We keep localStorage intact for reconnection
        });
        
-       const saveSession = (rid, pid) => {
+       const saveSession = (rid, pid, reconnectToken) => {
            sessionStorage.setItem('werewolf_room', rid);
            sessionStorage.setItem('werewolf_pid', pid);
+           if (reconnectToken) sessionStorage.setItem('werewolf_reconnect', reconnectToken);
+           else sessionStorage.removeItem('werewolf_reconnect');
            setRoomId(rid);
            setMyId(pid); // Use PID as the permanent ID for game logic
            setInGame(true);
@@ -34,8 +36,8 @@ function App() {
            saveSession(roomId, pid);
        });
 
-       socket.on('joined_success', ({ roomId, pid }) => {
-           saveSession(roomId, pid);
+       socket.on('joined_success', ({ roomId, pid, reconnectToken }) => {
+           saveSession(roomId, pid, reconnectToken);
        });
        
        socket.on('game_state', (state) => {
@@ -60,6 +62,7 @@ function App() {
            if (roomErrors.includes(alertMsg)) {
                sessionStorage.removeItem('werewolf_room');
                sessionStorage.removeItem('werewolf_pid');
+               sessionStorage.removeItem('werewolf_reconnect');
                setInGame(false);
                setRoomId(null);
                // Re-sync with Landing by forcing it to not be in rejoining state if it was
@@ -81,6 +84,7 @@ function App() {
   const handleExit = () => {
       sessionStorage.removeItem('werewolf_room');
       sessionStorage.removeItem('werewolf_pid');
+      sessionStorage.removeItem('werewolf_reconnect');
       setInGame(false);
       setRoomId(null);
       window.location.reload();
