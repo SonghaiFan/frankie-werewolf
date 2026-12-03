@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://songhaifan.github.io/frankie-werewolf/">项目介绍</a> · <a href="https://songhaifan.github.io/frankie-werewolf/llms.txt">llms.txt</a> · <a href="docs/guide.md">项目指南</a></p>
 
-<p align="center"><img src="site/assets/standard-table.gif" height="300" alt="房主在桌面浏览器中满桌开局">&nbsp;&nbsp;<img src="site/assets/player-mobile.gif" height="300" alt="手机玩家查看身份并提交首夜行动"></p>
+<p align="center"><img src="site/assets/standard-table.gif" width="70%" alt="房主在桌面浏览器中满桌开局">&nbsp;<img src="site/assets/player-mobile.gif" width="20.2%" alt="手机玩家查看身份并提交首夜行动"></p>
 
 ## 用 AI 开房
 
